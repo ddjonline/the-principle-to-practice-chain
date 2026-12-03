@@ -1,0 +1,209 @@
+<title>The Principle-to-Practice Chain</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<style>
+/* Layout: single 680px reading column, Medium-style long-form article with a vertical chain diagram and a closing link card */
+:root {
+  --bg: #ffffff;
+  --fg: #1f2428;
+  --muted: #5d676f;
+  --rule: #e4e7e9;
+  --accent: #0d6b5c;
+  --accent-soft: #e6f3f0;
+  --code-bg: #f3f5f6;
+  --serif: "Source Serif 4", Charter, Georgia, "Times New Roman", serif;
+  --sans: Inter, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14191c; --fg: #e6e9eb; --muted: #9aa5ac; --rule: #2a3236;
+    --accent: #5fc9b4; --accent-soft: #1b2a28; --code-bg: #1d2428;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14191c; --fg: #e6e9eb; --muted: #9aa5ac; --rule: #2a3236;
+  --accent: #5fc9b4; --accent-soft: #1b2a28; --code-bg: #1d2428;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.28rem;
+  line-height: 1.68;
+  padding-block: 2.5rem 5rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+article { max-width: 680px; margin: 0 auto; }
+h1, h2, h3, .sans { font-family: var(--sans); }
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+  text-wrap: balance;
+}
+.sub {
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 1.75rem;
+  text-wrap: balance;
+}
+.byline {
+  display: flex; align-items: center; gap: 0.85rem;
+  font-family: var(--sans); font-size: 0.92rem; color: var(--muted);
+  padding-block: 1rem; border-block: 1px solid var(--rule);
+  margin-bottom: 2.25rem;
+}
+.avatar {
+  width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  background: var(--accent); color: var(--bg);
+  display: grid; place-items: center; font-weight: 700; flex: none;
+}
+.byline strong { color: var(--fg); font-weight: 600; display: block; }
+h2 {
+  font-size: 1.65rem; line-height: 1.25; letter-spacing: -0.01em;
+  margin: 3rem 0 0.75rem; text-wrap: balance;
+}
+p { margin: 0 0 1.5rem; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+blockquote {
+  margin: 2.25rem 0; padding: 0 0 0 1.25rem;
+  border-left: 3px solid var(--accent);
+  font-size: 1.55rem; line-height: 1.4; font-style: italic;
+}
+code {
+  font-family: var(--mono); font-size: 0.85em;
+  background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px;
+}
+pre {
+  background: var(--code-bg); padding: 1rem 1.15rem; border-radius: 6px;
+  overflow-x: auto; margin: 0 0 1.5rem; font-size: 0.9rem; line-height: 1.55;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+/* chain diagram */
+.chain { list-style: none; margin: 2rem 0 2.25rem; padding: 0; font-family: var(--sans); }
+.chain li {
+  position: relative; display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem;
+  padding: 0.9rem 0 0.9rem 1.6rem; border-left: 2px solid var(--accent);
+  margin-left: 0.4rem; font-size: 0.98rem; line-height: 1.45;
+}
+.chain li::before {
+  content: ""; position: absolute; left: -0.45rem; top: 1.25rem;
+  width: 0.8rem; height: 0.8rem; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent);
+}
+.chain li.check { border-left-style: dashed; }
+.chain .layer { font-weight: 700; color: var(--accent); }
+.chain .q { color: var(--muted); display: block; font-size: 0.88rem; margin-top: 0.1rem; }
+@media (max-width: 520px) { .chain li { grid-template-columns: 1fr; gap: 0.1rem; } }
+
+/* example table */
+.tablewrap { overflow-x: auto; margin: 0 0 1.75rem; }
+table { border-collapse: collapse; width: 100%; font-family: var(--sans); font-size: 0.92rem; line-height: 1.45; min-width: 520px; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.8rem; border-bottom: 1px solid var(--rule); }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+/* closing card */
+.card {
+  background: var(--accent-soft); border-radius: 10px;
+  padding: 1.5rem 1.6rem; margin: 3rem 0 2rem;
+  font-family: var(--sans); font-size: 1rem; line-height: 1.55;
+}
+.card h3 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+.card p { margin: 0 0 0.9rem; }
+.card ul { margin: 0; padding-left: 1.2rem; }
+.card li { margin-bottom: 0.45rem; }
+.card li:last-child { margin-bottom: 0; }
+.tags { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.tags span { border: 1px solid var(--rule); border-radius: 999px; padding: 0.25rem 0.8rem; }
+</style>
+
+<article>
+  <h1>Your values are probably fine. Your Tuesday is the problem.</h1>
+  <p class="sub">A five-layer framework, a book, and a set of AI skills for turning what you value into what you actually do.</p>
+
+  <div class="byline">
+    <div class="avatar" aria-hidden="true">DJ</div>
+    <div><strong>Darren Jones</strong>8 min read · Principle-to-Practice Chain</div>
+  </div>
+
+  <p>Most of us already know what the right thing is. Save before you spend. Own the service you ship. Check the input instead of trusting it. The hard part is doing it on a bad Tuesday, under deadline, when nobody is watching.</p>
+
+  <p>Guidance usually fails in one of two ways. It stays so abstract ("be responsible") that nobody knows what to do differently. Or it is a pile of rules with no reasons attached, so people follow them mechanically, resent them, and drop them the first time a rule doesn't fit.</p>
+
+  <p>I wrote a book about a way to fix that. It is called the <em>Principle-to-Practice Chain</em>, or the 5 P's, and the idea is to connect the abstract to the concrete in layers, where each layer has one job.</p>
+
+  <h2>The five layers</h2>
+
+  <ol class="chain">
+    <li><span class="layer">Principles<span class="q">What do we value?</span></span><span>The core goals everything else serves. Broadest, and the slowest to change.</span></li>
+    <li><span class="layer">Precepts<span class="q">How does that apply here?</span></span><span>Guidance that turns a value into something you can check a decision against.</span></li>
+    <li class="check"><span class="layer">Patterns<span class="q">Is it working?</span></span><span>Observable evidence, plus the warning signs when it is missing.</span></li>
+    <li><span class="layer">Policy<span class="q">What must be done?</span></span><span>Directives that produce the patterns you want to see.</span></li>
+    <li><span class="layer">Practice<span class="q">How do we get good at it?</span></span><span>Katas, exercises, and drills that teach people to follow the policy.</span></li>
+  </ol>
+
+  <p>Here is what that looks like for a household. The principle is <em>resilience over optimization</em>: a bad month should never become a crisis. The precept is <em>pay the future first</em>, so money for later is set aside before we decide what to spend. The pattern is a buffer of at least three months of expenses, with no card balance carried two months running. The policy is that 10% of each paycheck moves to savings automatically on payday. The practice is a 20-minute monthly "money date" that includes a "what if income stopped?" walkthrough.</p>
+
+  <p>The same shape works for a software team. <em>Own what you ship</em> becomes <em>observable before production</em>, which shows up as a dashboard, alerts, a runbook, and a named owner for every service. The policy is a readiness checklist before launch. The practice is a quarterly game day where the team diagnoses an injected failure using only the dashboard and runbook.</p>
+
+  <h2>Why patterns come before policy</h2>
+
+  <p>The names run top to bottom, but you build them in order: principles, precepts, patterns, policy, practice. Patterns come third on purpose. Decide what evidence would show a precept is being honored, then write only the rules needed to produce that evidence. If you write policy first, you tend to get rules that are easy to check instead of rules that matter.</p>
+
+  <blockquote>A policy without a pattern is a rule nobody can tell is working. A principle without a pattern is a hope nobody can check.</blockquote>
+
+  <p>Patterns also make the chain diagnosable. If the pattern is missing and nobody follows the rule, look at the policy and the practice. If everyone follows the rules and outcomes still feel wrong, the precept probably doesn't capture the principle in this context. If people know the rule but fail under pressure, they haven't practiced. When something breaks, you know which layer to open first.</p>
+
+  <p>One more thing patterns do: they stay honest about being indicators. Once a pattern becomes a target, people find ways to hit it without honoring the precept behind it. That is Goodhart's law, and the book treats patterns as instruments, not scoreboards.</p>
+
+  <h2>What is in the book</h2>
+
+  <p>The book covers the idea and then goes through each layer in depth. For every layer it gives a test for telling a good item from a weak one, the common mistakes, a useful shape to write it in, and a personal and a professional example. Later chapters show weak-to-strong rewrites ("Code should be reviewed appropriately" versus a policy with a who, a when, and an enforcement mechanism), how to diagnose a failing chain, and how to keep one alive through exceptions, incidents, and change.</p>
+
+  <p>It is deliberately simple. Principles and precepts are the easy part, and most people could draft them in an afternoon. The chain exists for the hard part: where doing right costs something, and which layer could make it cheaper.</p>
+
+  <h2>Building your own with AI skills</h2>
+
+  <p>Reading about a framework and having one are different things, so the repository includes seven AI skills that interview you through the whole chain. They are plain markdown files, so they are not tied to one tool. I built and used them with Claude Code. I haven't tested other tools.</p>
+
+  <p>The assistant acts as a facilitator, not a ghostwriter. It asks a few questions at a time, restates your answers, and offers wording only as options after you have said it in your own words. Nothing goes into the document unless you stated or accepted it. A root skill runs setup and the five stages, and each stage has its own skill: up to five principles, precepts tied to principles, patterns tied to both, policies only for patterns you actually want a directive for, and up to three practices.</p>
+
+  <p>The output is a single cross-referenced markdown document. Every item carries an ID (<code>PR</code>, <code>PC</code>, <code>PT</code>, <code>PO</code>, <code>PX</code>) and names the items it comes from, so any rule traces back to a value and any value can be checked against evidence. There are two modes. Personal mode is short and informal. Organizational mode adds owner, approver, version, classification, and a change log, and anything you haven't provided stays <code>TBD</code>.</p>
+
+  <p>A separate reviewer skill then pressure-tests the finished document. It surfaces the most serious problems first and lets you fix, discuss, or accept each one.</p>
+
+  <p>To try it in Claude Code, link the skills folders and start the root skill:</p>
+
+<pre><code>mkdir -p ~/.claude/skills &amp;&amp; ln -s "$PWD"/skills/* ~/.claude/skills/
+
+# then, in a new session
+/principle-to-practice</code></pre>
+
+  <p>You can also skip installing and tell any assistant that can read your files to read <code>skills/principle-to-practice/SKILL.md</code> and follow it.</p>
+
+  <p>The repo has three worked demos: a freelancer building secure Java habits, a manager setting a quality culture for a new Spring Boot team, and an engineering student aiming for the top third without faking the rank. They were simulated runs where I played both the facilitator and the persona, so they show the format and flow, not real user feedback.</p>
+
+  <h2>Start small</h2>
+
+  <p>My advice is to go deep before wide. Take one principle all the way down to a practice before you add a second. One complete chain teaches more than five principles with nothing underneath them. And use your own words, because a principle written in borrowed corporate language is easy to agree with and easy to ignore.</p>
+
+  <div class="card">
+    <h3>Read it, run it</h3>
+    <p>Everything is open source under Apache 2.0.</p>
+    <ul>
+      <li><strong>Book:</strong> <a href="https://github.com/ddjonline/the-principle-to-practice-chain/blob/main/book/The-Principle-to-Practice-Chain.pdf">The Principle-to-Practice Chain (PDF)</a></li>
+      <li><strong>GitHub repository:</strong> <a href="https://github.com/ddjonline/the-principle-to-practice-chain">ddjonline/the-principle-to-practice-chain</a>, with the skills, demos, and a shorter written explainer</li>
+    </ul>
+  </div>
+
+  <div class="tags"><span>Frameworks</span><span>Culture</span><span>AI Skills</span><span>Engineering Management</span><span>Personal Habits</span></div>
+</article>
