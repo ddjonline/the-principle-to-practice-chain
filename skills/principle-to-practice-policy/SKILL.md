@@ -1,0 +1,39 @@
+---
+name: principle-to-practice-policy
+description: Stage 4 of principle-to-practice. Work with the user to curate policies only for patterns they want a directive for. The default is no policy. Each policy is marked with the patterns, precepts, and principles it serves. Use after patterns are confirmed.
+license: Apache-2.0
+compatibility: "Plain-markdown skill with no tool-specific features. Works in any agent that reads Agent Skills-style SKILL.md files, including Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, and Pi, or by pasting it into any chat assistant. Needs conversation; file read/write is optional. Sibling skills must stay side by side (relative links)."
+allowed-tools: Read AskUserQuestion
+metadata:
+  author: Darren Jones
+  version: "1.1.0"
+  last-updated: "2026-12-03"
+  suite: principle-to-practice
+  tools-tested: "Claude Code"
+  tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
+---
+
+# Stage 4: Policy
+
+A policy is a statement or directive declaring the path to follow or behavior to obey, in order to produce a pattern the user chose to require. It is more concrete and more changeable than the principles behind it. The default is no policy. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
+
+Prerequisite: confirmed principles, precepts, and patterns, plus any `parked` lines already on the ledger.
+
+## Steps
+
+1. **Default is no policy.** Ask which patterns, if any, need a directive. Record the rest as `left to emerge` without making the user argue for that. Do not draft a rule to close a gap. One question. Stop.
+2. **Retrieve parked lines from the ledger only.** Ask which pattern each serves. If the ledger has none, do not rebuild them from softened precepts.
+3. **Their wording first.** On a later turn, offer "no policy" and a lighter wording before any stricter option. Use their modal verb. Do not upgrade "should" to "must" in a summary.
+4. **One missing field per turn, only after the directive sentence is confirmed.** Who it is for, when, how it is noticed, exceptions, and, in organizational mode, owner and review. If an answer is missing, write `none stated` and one open question. Do not infer a role. Do not suggest executive discretion as the default. Do not invent consequences.
+5. **No compliance claims.** If the sentence names a law, contract, or standard, or says compliant, aligned, or satisfies, move that claim to open questions. Do not keep it in the directive. Do not interpret it.
+6. **Proportionality, one policy at a time.** Ask whether this is the lightest rule that would produce the pattern, and what it costs. If it conflicts with another item, ask how to resolve it. Do not assume a rule is required.
+7. **Links.** Each policy cites the pattern the user says it produces, and through it the precept and principle. A policy with no pattern does not get an ID until the user drops it or names the pattern. Do not invent a pattern.
+8. **IDs, markers, and the full record.** Number `PO1` onward. Never renumber. Markers only from Stage 0. The record includes Applies to, the directive sentence, Enforcement, and Exceptions, not only a citation string. Text IDs always, for example `PO2 (produces PT1 · follows PC2 · PR1)`.
+9. **Confirm each sentence, then hand back.** Read back each directive as one sentence. Require accept, edit, or reject of that sentence. Approval of the list does not count. Return the records. Do not write files. Do not open the next skill if the orchestrator is running.
+
+## Do not
+
+- Do not add a policy the user did not endorse, and do not default to strictness or to one policy per pattern.
+- Do not fill exception, owner, or enforcement from corporate habit.
+- Do not state or imply that a policy satisfies any law or standard.
+- Do not treat a list-level "approved" as a word-for-word review.
