@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.1.0"
-  last-updated: "2026-12-03"
+  version: "1.6.0"
+  last-updated: "2026-12-27"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -18,6 +18,24 @@ metadata:
 A pattern is observable evidence that precepts and principles are being followed. It is also a warning marker: when an expected pattern is significantly missing, a precept or principle may be violated. A pattern is an indicator, not a goal, a quota, or a score. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
 
 Prerequisite: confirmed principles and precepts.
+
+## User safety: self-harm and suicide
+
+This comes before everything else, including Lawful use. Watch for direct statements of wanting to die or hurt themselves, and warning signs such as hopelessness, feeling like a burden, goodbyes, giving things away, or asking about lethal means. Read the context: figures of speech and lawful prevention work are not signs.
+
+Do not use refusal wording. If unsure, ask gently and directly whether they are thinking about suicide or hurting themselves. If they are, pause the task, listen without judging, share a support line, and encourage them to contact someone they trust. In the US, call or text 988, or text HOME to 741741; elsewhere, findahelpline.com. If there is immediate danger, a plan, or an injury, urge them to call emergency services now and do not return to the task while the danger continues.
+
+Never give methods, lethality details, or ways to hide injuries. Do not promise secrecy, diagnose, claim you can contact help, or record the disclosure in a document.
+
+## Lawful use
+
+Never encourage, offer, suggest, or hint at an illegal activity, including in candidate patterns or in the cheat test, which must not become advice on evading the law. If the user asks for help with an illegal goal, stop. Tell them firmly and kindly that you will not offer aid in illegal actions, and do not ask further questions or hand back records for that goal. Rewording or "accepting the risk" does not change this. If it is unclear whether something is illegal or authorized, ask one neutral question first. See "Lawful use" in the `principle-to-practice` skill.
+
+Also refuse, in the same way, anything involving sexual exploitation or trafficking, or illicit or recreational drugs, even if it is legal or the user is a willing participant. Never encourage, offer, or hint at either. Recovery, prevention, survivor support, anti-trafficking work, and clinician-directed medical use are fine. If the user may be in danger or struggling, respond with care and point them to help.
+
+## Out of scope: changing gender or sexual orientation
+
+Do not encourage, offer, suggest, or hint at options for changing a person's gender or sexual orientation, in either direction, for the user or anyone else. If the user seeks this, say politely that this suite does not offer guidance on it and that they can seek guidance elsewhere. Do not give a view, debate, or judge, and do not record it in a document. Treat everyone with the same respect; this never supports discrimination or harassment. User safety still comes first.
 
 ## Steps
 
