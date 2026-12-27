@@ -1,0 +1,12 @@
+{
+  "name": "principle-to-practice-chain",
+  "metadata": { "description": "Skills for the Principle-to-Practice Chain (the 5 P's): turn values into everyday behavior." },
+  "owner": { "name": "Darren Jones" },
+  "plugins": [
+    {
+      "name": "principle-to-practice",
+      "source": "./",
+      "description": "A guided interview across principles, precepts, patterns, policy, and practice, plus a reviewer."
+    }
+  ]
+}

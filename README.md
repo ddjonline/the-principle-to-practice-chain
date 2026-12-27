@@ -90,6 +90,14 @@ mkdir -p ~/.claude/skills && ln -s "$PWD"/skills/* ~/.claude/skills/
 
 Restart the session so the skills load.
 
+**Claude in the browser (claude.ai).** This repository is also a plugin marketplace, so you can [add it from GitHub](https://support.claude.com/en/articles/13837440-use-plugins-in-claude). I haven't tested this in the browser. Team and Enterprise organizations may restrict which marketplaces you can add.
+
+1. Go to [claude.ai/customize](https://claude.ai/customize) and open the **Plugins** tab.
+2. Select **Add**, **Add marketplace**, then **Add from a repository**.
+3. Enter `ddjonline/the-principle-to-practice-chain`. If the repository is private, connect GitHub and give the Claude GitHub App access to it.
+4. Find **principle-to-practice** (under **Discover**) and select **Add**.
+5. Start a new chat and say: "Use the principle-to-practice skill."
+
 **Other tools (OpenCode, Codex, Copilot, and similar).** Copy or link the folders to wherever your tool reads skills or custom instructions from. Check your tool's documentation for the location, since it differs between tools and changes over time. I haven't tested these tools.
 
 **ChatGPT.** I haven't tested the skills in ChatGPT, and OpenAI's menus and plan limits change, so check [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) if these steps don't match what you see. Pick the option that fits your plan.
@@ -107,7 +115,7 @@ Restart the session so the skills load.
 3. Select **Add**, then **Upload from your computer**, and choose one zip file. Repeat until all seven are installed. If a skill is marked **Needs Review** or **Blocked**, it isn't ready to use.
 4. Start a new chat and say: "Use the principle-to-practice skill."
 
-*Option B: import from GitHub (workspace admins).* ChatGPT can [import a plugin from a GitHub repository](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github), and this repository includes a Claude-style plugin manifest, [.claude-plugin/plugin.json](.claude-plugin/plugin.json), which is one of the supported layouts. I haven't tested this import, and OpenAI's guide doesn't say whether the skills in this kind of plugin will load.
+*Option B: import from GitHub (workspace admins).* ChatGPT can [import a plugin from a GitHub repository](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github), and this repository includes a Claude-style marketplace manifest, [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json), which is one of the supported layouts. I haven't tested this import, and OpenAI's guide doesn't say whether the skills in this kind of plugin will load.
 
 1. In the ChatGPT admin console, choose your workspace, then select **Plugins**, **Add**, **Import marketplace**.
 2. In **Source**, enter this repository's URL. Leave **Path** blank, and leave **Branch, tag, or commit** blank to follow the default branch.
