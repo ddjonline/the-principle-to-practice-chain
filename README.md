@@ -107,7 +107,14 @@ Restart the session so the skills load.
 3. Select **Add**, then **Upload from your computer**, and choose one zip file. Repeat until all seven are installed. If a skill is marked **Needs Review** or **Blocked**, it isn't ready to use.
 4. Start a new chat and say: "Use the principle-to-practice skill."
 
-*Option B: attach the skills to a single chat.* Use this if you don't have Skills.
+*Option B: import from GitHub (workspace admins).* ChatGPT can [import a plugin from a GitHub repository](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github), and this repository includes a Claude-style plugin manifest, [.claude-plugin/plugin.json](.claude-plugin/plugin.json), which is one of the supported layouts. I haven't tested this import, and OpenAI's guide doesn't say whether the skills in this kind of plugin will load.
+
+1. In the ChatGPT admin console, choose your workspace, then select **Plugins**, **Add**, **Import marketplace**.
+2. In **Source**, enter this repository's URL. Leave **Path** blank, and leave **Branch, tag, or commit** blank to follow the default branch.
+3. Authorize GitHub, then check **Import results** for errors.
+4. Set the plugin's installation policy, start a new chat, and say: "Use the principle-to-practice skill."
+
+*Option C: attach the skills to a single chat.* Use this if you don't have Skills.
 
 1. From the root of this repository, combine the skills and the template into one file:
 
