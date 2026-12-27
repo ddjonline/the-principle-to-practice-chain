@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read Write Edit Glob Grep AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.1.0"
-  last-updated: "2026-12-03"
+  version: "1.2.0"
+  last-updated: "2026-12-27"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -95,7 +95,7 @@ Ask one question at a time (see rule 1), not as a questionnaire.
 ### Stages 1-5
 Run only the stages on the Stage 0a list, in order. For each, load and follow the matching skill: invoke it by name if your environment supports skills, otherwise open the sibling file at `../<skill-name>/SKILL.md` (relative to this file) and follow it as written. This skill still owns the ledger and all file writes while a stage skill is active. Ignore any child instruction to re-enter this skill, restart the chain, or write the document. After the last chosen stage returns its records, run Stage 6 here.
 
-1. `principle-to-practice-principles`: curate up to 5 principles. Fewer is not a gap.
+1. `principle-to-practice-principles`: curate up to 5 principles. Fewer is not a gap. Before leaving this stage, encourage the user to clarify or optimize them with its refinement round of up to 10 questions or prompts, since later stages build on them. The user may skip it.
 2. `principle-to-practice-precepts`: curate precepts, each tied to a principle. A principle with none is an omission, not a hole to fill.
 3. `principle-to-practice-patterns`: curate patterns, each tied to precepts and principles.
 4. `principle-to-practice-policy`: curate policies only for patterns the user wants a directive for. The default is no policy.

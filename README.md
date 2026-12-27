@@ -60,7 +60,7 @@ The skills in [skills/](skills/) guide a person through the Principle-to-Practic
 | Skill | Role |
 |---|---|
 | [principle-to-practice](skills/principle-to-practice/SKILL.md) | Root skill. Sets up mode and context, runs the five stages, checks coverage, and compiles the document. |
-| [principle-to-practice-principles](skills/principle-to-practice-principles/SKILL.md) | Stage 1. Curates up to 5 principles. Fewer is fine. |
+| [principle-to-practice-principles](skills/principle-to-practice-principles/SKILL.md) | Stage 1. Curates up to 5 principles. Fewer is fine. Offers up to 10 questions to sharpen them. |
 | [principle-to-practice-precepts](skills/principle-to-practice-precepts/SKILL.md) | Stage 2. Writes precepts, each tied to a principle. |
 | [principle-to-practice-patterns](skills/principle-to-practice-patterns/SKILL.md) | Stage 3. Defines patterns, each tied to precepts and principles. |
 | [principle-to-practice-policy](skills/principle-to-practice-policy/SKILL.md) | Stage 4. Writes policies only for patterns the user wants a directive for. The default is none. |

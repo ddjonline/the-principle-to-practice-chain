@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.1.0"
-  last-updated: "2026-12-03"
+  version: "1.2.0"
+  last-updated: "2026-12-27"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -27,7 +27,29 @@ A principle is a core, fundamental value or guide that serves as a goal to obtai
 6. **Conflicts.** If two could collide, ask which wins in one concrete case. Record that answer as an open question on the ledger. "They don't conflict" counts only if the user names a case and still says so.
 7. **IDs and markers.** Number `PR1` onward. Never renumber. Assign a marker only from the Stage 0 choice already confirmed. If that choice was plain, formal, or IDs only, set `marker: none`. Do not offer icons here.
 8. **Confirm sentences.** Read back each sentence. Require accept, edit, or reject. A bare "ok" is not approval. Name the weakest ID before the stage ends.
-9. **Hand back.** Return the ledger records. Do not write files. Do not open the next skill if the orchestrator is running.
+9. **Offer a refinement round.** See below. Do this before handing back.
+10. **Hand back.** Return the ledger records. Do not write files. Do not open the next skill if the orchestrator is running.
+
+## Refinement round (up to 10 questions)
+
+Every later stage builds on these principles, so encourage the user to sharpen them now. Say that in one sentence and offer up to 10 clarifying questions or prompts. The user may skip the round or stop at any time.
+
+- **Ceiling, not a quota.** 10 is the total for the whole set, not per principle. Stop when nothing useful is left to ask. Never pad.
+- **One per turn**, labeled "Question 3 of up to 10". A follow-up counts. Accept, edit, or reject confirmations do not.
+- **Ask, do not answer.** The elicit-before-offering rule still applies.
+- **Start with the weakest principle**, and do not repeat a question the user has already answered.
+
+Draw on these, using the user's own situation:
+
+- **Test case:** "Name a recent decision. What would this principle have changed?"
+- **Vague word:** "What would two people disagree about in this word?"
+- **Priority:** "When these two pull apart, which one wins?"
+- **Overlap:** "Could you drop one of these and lose nothing?"
+- **Gap:** "What could go wrong that none of these would catch?"
+- **Downstream use:** "What would you see someone doing if they held to this?"
+- **Fit:** "Does each still serve what prompted this work?"
+
+If an answer changes a principle, read back the new sentence and require accept, edit, or reject. A new principle must pass steps 2-4, and the cap of 5 still applies. An unchanged principle stays as confirmed.
 
 ## Do not
 
