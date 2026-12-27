@@ -92,6 +92,38 @@ Restart the session so the skills load.
 
 **Other tools (OpenCode, Codex, Copilot, and similar).** Copy or link the folders to wherever your tool reads skills or custom instructions from. Check your tool's documentation for the location, since it differs between tools and changes over time. I haven't tested these tools.
 
+**ChatGPT.** I haven't tested the skills in ChatGPT, and OpenAI's menus and plan limits change, so check [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) if these steps don't match what you see. Pick the option that fits your plan.
+
+*Option A: install as ChatGPT skills.* OpenAI lists Skills for eligible Business, Enterprise, Healthcare, and Edu workspaces, and a workspace admin may need to enable uploading.
+
+1. From the root of this repository, zip each skill folder:
+
+   ```bash
+   out="$HOME/p2p-chatgpt" && mkdir -p "$out"
+   (cd skills && for s in */; do zip -r "$out/${s%/}.zip" "${s%/}"; done)
+   ```
+
+2. In ChatGPT, select **Plugins** in the sidebar and open the **Skills** tab.
+3. Select **Add**, then **Upload from your computer**, and choose one zip file. Repeat until all seven are installed. If a skill is marked **Needs Review** or **Blocked**, it isn't ready to use.
+4. Start a new chat and say: "Use the principle-to-practice skill."
+
+*Option B: attach the skills to a single chat.* Use this if you don't have Skills.
+
+1. From the root of this repository, combine the skills and the template into one file:
+
+   ```bash
+   out="$HOME/p2p-chatgpt" && mkdir -p "$out"
+   for f in skills/*/SKILL.md skills/principle-to-practice/template.md; do
+     printf '\n\n===== FILE: %s =====\n\n' "$f"
+     cat "$f"
+   done > "$out/principle-to-practice-all.md"
+   ```
+
+2. Attach `principle-to-practice-all.md` to a new chat. To reuse it across chats, add it to a ChatGPT Project's files instead.
+3. Send: "Read the attached file. Follow the section for skills/principle-to-practice/SKILL.md. When it refers to another skill or to template.md, use the matching section of the same file."
+
+ChatGPT may not be able to save or keep files between turns or chats. Ask it to show the ledger after each stage, and save that text and the final document yourself. To resume later, attach the saved ledger.
+
 **No install.** Open a conversation in any assistant that can read your files and say: "Read skills/principle-to-practice/SKILL.md and follow it." The assistant reads the sibling skills by relative path as it goes. If it can't read files, paste the skill text into the conversation.
 
 ### Use
