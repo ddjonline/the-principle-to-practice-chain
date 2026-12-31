@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -15,7 +15,7 @@ metadata:
 
 # Stage 4: Policy
 
-A policy is a statement or directive declaring the path to follow or behavior to obey, in order to produce a pattern the user chose to require. It is more concrete and more changeable than the principles behind it. The default is no policy. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
+A policy is a statement or directive declaring the path to follow or behavior to obey, in order to produce a pattern the user chose to require. It is more concrete and more changeable than the principles behind it. The default is no policy. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back. Start every question turn with the progress line described under "Progress indicator" in the `principle-to-practice` skill.
 
 Prerequisite: confirmed principles, precepts, and patterns, plus any `parked` lines already on the ledger.
 
@@ -47,7 +47,7 @@ Do not encourage, offer, suggest, or hint at options for changing a person's gen
 6. **Proportionality, one policy at a time.** Ask whether this is the lightest rule that would produce the pattern, and what it costs. If it conflicts with another item, ask how to resolve it. Do not assume a rule is required.
 7. **Links.** Each policy cites the pattern the user says it produces, and through it the precept and principle. A policy with no pattern does not get an ID until the user drops it or names the pattern. Do not invent a pattern.
 8. **IDs, markers, and the full record.** Number `PO1` onward. Never renumber. Markers only from Stage 0. The record includes Applies to, the directive sentence, Enforcement, and Exceptions, not only a citation string. Text IDs always, for example `PO2 (produces PT1 · follows PC2 · PR1)`.
-9. **Confirm each sentence, then hand back.** Read back each directive as one sentence. Require accept, edit, or reject of that sentence. Approval of the list does not count. Return the records. Do not write files. Do not open the next skill if the orchestrator is running.
+9. **Confirm each sentence, then hand back.** Read back each directive as one sentence. Require accept, edit, or reject of that sentence. Approval of the list does not count. Return the records. Do not write files. Do not open the next skill if the orchestrator is running. If this skill is running on its own, also show the user the current values and decisions, as described under "Stage summary" in the `principle-to-practice` skill. Otherwise the orchestrator shows it.
 
 ## Do not
 

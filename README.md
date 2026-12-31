@@ -55,7 +55,7 @@ Practices are katas and activities that teach the pragmatic means of adhering to
 
 ### Overview
 
-The skills in [skills/](skills/) guide a person through the Principle-to-Practice Chain by conversation and produce a single markdown document. The assistant acts as a facilitator: it asks a few questions at a time, restates your answers, and offers wording only as options after hearing your own. Nothing goes into the document unless you stated or accepted it.
+The skills in [skills/](skills/) guide a person through the Principle-to-Practice Chain by conversation and produce a single markdown document. The assistant acts as a facilitator: it asks a few questions at a time, restates your answers, and offers wording only as options after hearing your own. Nothing goes into the document unless you stated or accepted it. Each question opens with a short progress line (the stage you are in, the item, and roughly how many questions are left in the stage and overall), and each stage ends with a summary of the values and decisions so far.
 
 | Skill | Role |
 |---|---|

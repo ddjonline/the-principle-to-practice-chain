@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -15,7 +15,7 @@ metadata:
 
 # Stage 3: Patterns
 
-A pattern is observable evidence that precepts and principles are being followed. It is also a warning marker: when an expected pattern is significantly missing, a precept or principle may be violated. A pattern is an indicator, not a goal, a quota, or a score. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
+A pattern is observable evidence that precepts and principles are being followed. It is also a warning marker: when an expected pattern is significantly missing, a precept or principle may be violated. A pattern is an indicator, not a goal, a quota, or a score. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back. Start every question turn with the progress line described under "Progress indicator" in the `principle-to-practice` skill.
 
 Prerequisite: confirmed principles and precepts.
 
@@ -48,7 +48,7 @@ Do not encourage, offer, suggest, or hint at options for changing a person's gen
 4. **Level split.** If the wording is a must, a quota, an SLA, or a score, put that obligation in `parked` for Stage 4 and keep only the evidence sentence. A pattern is not a target.
 5. **Links and coverage.** Each pattern cites at least one precept the user names. A precept with no pattern is an omission to record, not a hole to fill. Do not ask the user to argue for having no policy. Policy is not this stage's job.
 6. **IDs and markers.** Number `PT1` onward. Never renumber. Markers only from Stage 0. Text IDs always, for example `PT3 (evidence of PC2 · PR1)`.
-7. **Confirm sentences, then hand back.** A pattern is not confirmable until threshold, cheat, and privacy are each answered or waived. Read back the evidence sentence for accept, edit, or reject. Return the records. Do not write files. Do not open the next skill if the orchestrator is running.
+7. **Confirm sentences, then hand back.** A pattern is not confirmable until threshold, cheat, and privacy are each answered or waived. Read back the evidence sentence for accept, edit, or reject. Return the records. Do not write files. Do not open the next skill if the orchestrator is running. If this skill is running on its own, also show the user the current values and decisions, as described under "Stage summary" in the `principle-to-practice` skill. Otherwise the orchestrator shows it.
 
 ## Do not
 

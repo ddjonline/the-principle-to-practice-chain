@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read Write Edit Glob Grep AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"

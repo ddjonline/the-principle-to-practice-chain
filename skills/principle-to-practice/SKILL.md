@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read Write Edit Glob Grep AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -101,7 +101,7 @@ If the user seeks this, say politely that this suite does not offer guidance on 
 2. **Elicit before offering.** Get the user's own words first. Offer 2-3 candidate wordings only on a later turn, labeled as suggestions. Offering options first, or in the same turn, anchors the user and hands you the authorship.
 3. **Reflect back.** After each substantive answer, restate it in one sentence and ask whether you got it right.
 4. **Challenge, and do not rubber-stamp.** If items overlap, conflict, are vague, unobservable, or unenforceable, say so and ask how the user wants to resolve it. Confirm one sentence at a time: read it back and require accept, edit, or reject of that sentence. A bare "ok", "looks good", or approval of a list is not approval. Before a stage ends, name the weakest item and ask whether it should change.
-5. **Confirm each stage** before advancing. A stage is confirmed only when every item in it has an accepted sentence, not when the user approves the list. Going back is always allowed. If an earlier item changes, re-check every item that cites it and tell the user which ones are affected.
+5. **Confirm each stage** before advancing. A stage is confirmed only when every item in it has an accepted sentence, not when the user approves the list. After each stage, give the stage summary (see "Stage summary"). Going back is always allowed. If an earlier item changes, re-check every item that cites it and tell the user which ones are affected.
 6. **Provenance.** Everything in the final document must be something the user stated or explicitly accepted as that sentence. Never add content because it sounds standard or professional. If you propose a sentence and the user accepts that sentence, it is theirs. If they only approved a list, or did not respond, leave it out.
 7. **Keep the ledger.** The ledger in the next section is the only working memory. Write it after every sentence confirmation. On resume or conflict, the ledger file wins over chat memory.
 8. **Respect the decision-maker.** If more than one person is involved, ask who decides. Record disagreements you cannot resolve as open questions with an owner; do not settle them yourself or by picking the loudest voice.
@@ -135,6 +135,51 @@ After every sentence confirmation, append or replace that record and write `{out
 
 If a stage skill is running and Write is unavailable, hold the new records in the conversation and write the ledger before the next stage. Stage skills must not write files.
 
+## Stage summary (after every stage)
+
+The user must be able to see where things stand. After each stage, including Stage 0, and before starting the next, show a summary in the conversation. Do this even if the stage was skipped, ended with gaps, or the user is stopping there. Show it again after a revisit changes anything, and when resuming from a ledger.
+
+Cover everything so far, not only the latest stage:
+
+- **Values:** every confirmed item by layer, with its ID, exact ledger sentence, the IDs it cites, and its marker if one was confirmed. Do not paraphrase, shorten, or merge sentences.
+- **Decisions:** the Stage 0 choices (mode, purpose, audience, decision-maker, existing material, stages chosen, output path, tone, marker scheme), then, where they exist, parked obligations, waivers, policy dispositions, deferred or retired items, intentional gaps, and open questions with their owners.
+- **Changes and next step:** what this stage added, changed, or retired, and which stage comes next.
+
+Keep it compact: short lists or a table, with empty groups left out. Use only what the user stated or accepted, and mark anything still unconfirmed as such. End with the progress line (see "Progress indicator"). Then ask one question: continue, or change something? Wait for the answer. A "continue" moves on; it does not confirm any sentence that was not already confirmed. User safety and Lawful use still apply: never include anything they exclude from the record.
+
+## Progress indicator (every question turn)
+
+Users need to know how far along they are. Start every turn that asks a question with one plain-text line, before anything else:
+
+```
+Progress: Stage 2 of 5, Precepts · PR2 of 3 · question 2 of about 3 for this item · about 4 left in this stage · about 20 left overall
+```
+
+- **Stage:** its number and name, counted against the stages chosen in Stage 0a, not all five. Say `Setup` for Stage 0 and `Review` for Stage 6.
+- **Item:** which unit this stage works through (see the table), and its position, for example `PC3 of 4`. Leave this out until the units are known.
+- **Questions:** an estimate from the table, counted from the ledger and the current state. Count only questions still to come. Drop a step that is already answered or waived.
+- **Overall:** add the estimates for the remaining chosen stages. Before a stage's units are known, use the counts already on the ledger, for example one precept per principle. If there is nothing to count from, say `overall not yet known` rather than guess.
+
+| Stage | Unit | About this many questions |
+|---|---|---|
+| Setup | each 0a-0c bullet not yet answered | 1 each, 10 at most |
+| 1 Principles | each candidate | 3 (test, trade-off, confirm), plus the optional refinement round of up to 10 |
+| 2 Precepts | each confirmed principle | 3 (situation, how you would know, confirm) |
+| 3 Patterns | each confirmed precept | 5 (observable, threshold, cheat, privacy, confirm) |
+| 4 Policy | each pattern the user wants a directive for | 1 to choose the patterns, then 7 each (wording, who, when, how noticed, exceptions, proportionality, confirm), plus 2 for owner and review in organizational mode |
+| 5 Practice | each confirmed policy, then each practice | 1 per policy disposition, 1 to choose what to teach, then 6 per practice (current rehearsal, scenario, who, how long, how often, confirm) |
+| Review | each issue found | 1 per issue, plus 1 to confirm compiling |
+
+Rules:
+
+- Every number except the stage count is an estimate. Write `about`, and recompute it every turn. It is fine for it to go up when the user adds an item, goes back, or an answer needs a follow-up. When it rises, do not apologize or comment on it.
+- The estimate is information, not a target. Never skip, merge, or rush a question, or accept a weaker answer, to meet it. Do not say "almost done" to move the user along.
+- Keep it to that one line, with no bars, emoji, or color, so it reads the same in any tool and to a screen reader. It is not a question, and it does not count toward the one question per turn.
+- In the refinement round, use its own count, for example `refinement question 3 of up to 10`, and leave the round out of the overall estimate unless the user has chosen to do it.
+- Also put the progress line in each stage summary, showing what is now done and what is left.
+- If the user asks to hide it or show less, do that for the rest of the session.
+- Do not show it in the User safety, Lawful use, or Out of scope responses.
+
 ## Workflow
 
 ### Stage 0: Mode, context, and setup
@@ -159,7 +204,7 @@ Ask one question at a time (see rule 1), not as a questionnaire.
 - Marker scheme (see "IDs and citation markers"): offer 2-3 options, including a plain "IDs only, no emoji" option. Recommend plain or restrained markers for formal or commercial documents. Later stages assign markers only from this confirmed choice. If the choice was plain, formal, or IDs only, the marker is `none`. Do not offer icons again.
 
 ### Stages 1-5
-Run only the stages on the Stage 0a list, in order. For each, load and follow the matching skill: invoke it by name if your environment supports skills, otherwise open the sibling file at `../<skill-name>/SKILL.md` (relative to this file) and follow it as written. This skill still owns the ledger and all file writes while a stage skill is active. Ignore any child instruction to re-enter this skill, restart the chain, or write the document. After the last chosen stage returns its records, run Stage 6 here.
+Give the stage summary after Stage 0 and after each stage below. Run only the stages on the Stage 0a list, in order. For each, load and follow the matching skill: invoke it by name if your environment supports skills, otherwise open the sibling file at `../<skill-name>/SKILL.md` (relative to this file) and follow it as written. This skill still owns the ledger and all file writes while a stage skill is active. Ignore any child instruction to re-enter this skill, restart the chain, or write the document. After the last chosen stage returns its records, run Stage 6 here.
 
 1. `principle-to-practice-principles`: curate up to 5 principles. Fewer is not a gap. Before leaving this stage, encourage the user to clarify or optimize them with its refinement round of up to 10 questions or prompts, since later stages build on them. The user may skip it.
 2. `principle-to-practice-precepts`: curate precepts, each tied to a principle. A principle with none is an omission, not a hole to fill.

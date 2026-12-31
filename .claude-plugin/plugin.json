@@ -1,7 +1,7 @@
 {
   "name": "principle-to-practice",
   "description": "Turn values into everyday behavior with the Principle-to-Practice Chain: a guided interview across principles, precepts, patterns, policy, and practice, plus a reviewer.",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "author": { "name": "Darren Jones" },
   "license": "Apache-2.0"
 }

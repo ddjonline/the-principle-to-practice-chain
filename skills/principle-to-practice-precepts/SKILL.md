@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -15,7 +15,7 @@ metadata:
 
 # Stage 2: Precepts
 
-A precept is a specific, actionable explanation of how a principle applies in a particular context. It makes a principle checkable against a decision but still requires judgment. It is not a directive. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
+A precept is a specific, actionable explanation of how a principle applies in a particular context. It makes a principle checkable against a decision but still requires judgment. It is not a directive. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back. Start every question turn with the progress line described under "Progress indicator" in the `principle-to-practice` skill.
 
 Prerequisite: confirmed principles. If none exist, go back to `principle-to-practice-principles`.
 
@@ -46,7 +46,7 @@ Do not encourage, offer, suggest, or hint at options for changing a person's gen
 5. **Links.** A precept cites a principle only if the user names that link. Do not assume a second principle.
 6. **No quota.** Do not mention a typical count unless they ask. If they ask, 1-3 is a ceiling, not a target. Do not create precepts to fill coverage.
 7. **IDs and markers.** Number `PC1` onward. Never renumber. Markers only from the Stage 0 choice. Text IDs always, for example `PC2 (embodies PR1)`.
-8. **Confirm sentences, then hand back.** Read back each sentence for accept, edit, or reject. A bare "ok" is not approval. Return the records, including parked obligations. Do not write files. If a precept shows a principle is wrong, offer to go back. Do not open the next skill if the orchestrator is running.
+8. **Confirm sentences, then hand back.** Read back each sentence for accept, edit, or reject. A bare "ok" is not approval. Return the records, including parked obligations. Do not write files. If a precept shows a principle is wrong, offer to go back. Do not open the next skill if the orchestrator is running. If this skill is running on its own, also show the user the current values and decisions, as described under "Stage summary" in the `principle-to-practice` skill. Otherwise the orchestrator shows it.
 
 ## Do not
 

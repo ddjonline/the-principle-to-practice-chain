@@ -6,8 +6,8 @@ compatibility: "Plain-markdown skill with no tool-specific features. Works in an
 allowed-tools: Read AskUserQuestion
 metadata:
   author: Darren Jones
-  version: "1.6.0"
-  last-updated: "2026-12-27"
+  version: "1.7.0"
+  last-updated: "2026-12-30"
   suite: principle-to-practice
   tools-tested: "Claude Code"
   tools-targeted: "Claude Code, OpenCode, Codex, Antigravity, Gemini CLI, GitHub Copilot, Pi"
@@ -15,7 +15,7 @@ metadata:
 
 # Stage 1: Principles
 
-A principle is a core, fundamental value or guide that serves as a goal to obtain and curate. It is not a law: it is a stringent goal that someone with executive discretion may adjust. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back.
+A principle is a core, fundamental value or guide that serves as a goal to obtain and curate. It is not a law: it is a stringent goal that someone with executive discretion may adjust. Follow the ground rules and the ledger in the `principle-to-practice` skill. Do not write files. Hand records back. Start every question turn with the progress line described under "Progress indicator" in the `principle-to-practice` skill.
 
 ## User safety: self-harm and suicide
 
@@ -46,14 +46,14 @@ Do not encourage, offer, suggest, or hint at options for changing a person's gen
 7. **IDs and markers.** Number `PR1` onward. Never renumber. Assign a marker only from the Stage 0 choice already confirmed. If that choice was plain, formal, or IDs only, set `marker: none`. Do not offer icons here.
 8. **Confirm sentences.** Read back each sentence. Require accept, edit, or reject. A bare "ok" is not approval. Name the weakest ID before the stage ends.
 9. **Offer a refinement round.** See below. Do this before handing back.
-10. **Hand back.** Return the ledger records. Do not write files. Do not open the next skill if the orchestrator is running.
+10. **Hand back.** Return the ledger records. Do not write files. Do not open the next skill if the orchestrator is running. If this skill is running on its own, also show the user the current values and decisions, as described under "Stage summary" in the `principle-to-practice` skill. Otherwise the orchestrator shows it.
 
 ## Refinement round (up to 10 questions)
 
 Every later stage builds on these principles, so encourage the user to sharpen them now. Say that in one sentence and offer up to 10 clarifying questions or prompts. The user may skip the round or stop at any time.
 
 - **Ceiling, not a quota.** 10 is the total for the whole set, not per principle. Stop when nothing useful is left to ask. Never pad.
-- **One per turn**, labeled "Question 3 of up to 10". A follow-up counts. Accept, edit, or reject confirmations do not.
+- **One per turn**, labeled in the progress line, for example "refinement question 3 of up to 10". A follow-up counts. Accept, edit, or reject confirmations do not.
 - **Ask, do not answer.** The elicit-before-offering rule still applies.
 - **Start with the weakest principle**, and do not repeat a question the user has already answered.
 
